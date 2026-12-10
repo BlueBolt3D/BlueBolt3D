@@ -6,12 +6,13 @@ This repository hosts the public deployment for the Blue Bolt 3D rapid manufactu
 
 ## 🛠️ How to Make Text Edits
 
-To update pricing, lead times, machine specifications, or text captions across the website, you do not need to alter the HTML structures. 
+All page copy now lives directly in `index.html` (it used to load from `content.json`, which hid the text from Google and link previews). To change wording, turnaround, materials or FAQ answers:
 
-1. Open the `content.json` file.
-2. Edit the string values corresponding to the target layout sections.
-   * *Note: Ensure standard JSON syntax formatting is preserved (keep matching double quotes and trailing commas).*
-3. Use the **Live Server** extension in VS Code to locally preview and validate your formatting changes before pushing online.
+1. Open `index.html` and edit the text inside the relevant section (`#what-we-make`, `#how-it-works`, `#services`, `#portfolio`, `#faq`, `#contact`).
+2. Update the `<meta name="description">` near the top if the main pitch changes.
+3. Use the **Live Server** extension in VS Code to preview before pushing.
+
+Images live in `assets/images/` as compressed JPGs (~1200 px wide). Keep new photos under ~300 KB so the page stays fast.
 
 ---
 
