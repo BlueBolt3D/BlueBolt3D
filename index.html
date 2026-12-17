@@ -43,7 +43,7 @@
                 <li><a href="#how-it-works">How It Works</a></li>
                 <li><a href="#portfolio">Our Work</a></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+                <li><a href="#quote" class="nav-cta">Instant Quote</a></li>
             </ul>
         </div>
     </nav>
@@ -55,7 +55,7 @@
             <h1>Bottle &amp; Jar Prototypes, <span class="accent">Printed Fast</span></h1>
             <p>Send us your CAD file and get physical bottles, jars, caps and closures in your hands in about a week, so you can check shape, size, fit and fill before you commit to tooling.</p>
             <div class="hero-buttons">
-                <a href="#contact" class="btn-primary">Get a Quote</a>
+                <a href="#quote" class="btn-primary">Get an Instant Quote</a>
                 <a href="mailto:bluebolt3d@gmail.com" class="btn-outline">Email Us</a>
             </div>
             <ul class="trust-strip">
@@ -97,18 +97,18 @@
             <ol class="steps">
                 <li>
                     <span class="step-num">1</span>
-                    <h3>Send Your Files</h3>
-                    <p>Upload STEP, STL or ZIP files with quantities, material and your deadline.</p>
+                    <h3>Upload Your Files</h3>
+                    <p>Drop in your STEP or STL files and pick quantity, material and color.</p>
                 </li>
                 <li>
                     <span class="step-num">2</span>
-                    <h3>Get a Quote</h3>
-                    <p>We review your models for printability and send back pricing and a lead time.</p>
+                    <h3>See Your Price Instantly</h3>
+                    <p>Your price and estimated ship date appear right away. No account or sign-up.</p>
                 </li>
                 <li>
                     <span class="step-num">3</span>
-                    <h3>We Print</h3>
-                    <p>Most small prototype orders are ready in about a week. Batch runs are scheduled with you.</p>
+                    <h3>Accept &amp; We Print</h3>
+                    <p>Accept the quote, we check your files and send an invoice, and printing starts. Most orders ship in about a week.</p>
                 </li>
                 <li>
                     <span class="step-num">4</span>
@@ -187,7 +187,7 @@
         <div class="faq-list">
             <details>
                 <summary>What files do you need?</summary>
-                <p>STEP files are best. STL works too. You can upload several models at once (or a ZIP) in the quote form below.</p>
+                <p>STEP or STL. Drop them into the Instant Quote below to see your price right away. For ZIPs or other formats, use "Request a custom quote".</p>
             </details>
             <details>
                 <summary>How long does it take?</summary>
@@ -202,136 +202,131 @@
                 <p>Yes. Send every size and quantity in one request and we'll quote the whole run together.</p>
             </details>
             <details>
+                <summary>How is my price calculated?</summary>
+                <p>We estimate the filament and printer time your part needs from its shape, then add shipping. Production runs (3 or more of the same model) include a one-time setup fee per model. Prototypes don't. The instant price is what you pay unless we find a problem with your file, and we'll always tell you before anything changes.</p>
+            </details>
+            <details>
+                <summary>How do I pay?</summary>
+                <p>After you accept a quote we email an invoice. You can pay by direct deposit (ACH) or check. Venmo works too if you prefer. You don't need to pay anything when you accept.</p>
+            </details>
+            <details>
                 <summary>Do you design parts?</summary>
                 <p>We print from your CAD files. If you don't have a model yet, email us what you need and we'll let you know what we can do.</p>
             </details>
         </div>
     </section>
 
-    <!-- Contact & Intake -->
-    <section id="contact" class="bg-light">
+    <!-- Instant Quote -->
+    <section id="quote" class="bg-light">
         <div class="section-container">
-            <h2>Request a Quote</h2>
-            <div class="general-inquiry-box">
-                <p>Just have a quick question? Skip the form and email us at <a href="mailto:bluebolt3d@gmail.com" class="text-link">bluebolt3d@gmail.com</a>.</p>
+            <h2>Instant Quote</h2>
+            <p class="section-subtitle">Drop in your STL or STEP files to see your price right away. No account needed. Your files stay on your computer until you place an order.</p>
+
+            <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload STL or STEP files">
+                <input type="file" id="file-input" accept=".stl,.step,.stp" multiple hidden>
+                <div class="dropzone-icon" aria-hidden="true">&#8682;</div>
+                <p><strong>Drag &amp; drop your files here</strong> or click to browse</p>
+                <p class="dropzone-hint">STL or STEP &middot; add as many models as you like</p>
+            </div>
+            <p class="custom-link">Have a ZIP, a part bigger than 256 &times; 256 &times; 260 mm, or need SLA resin? <a href="#custom-form" class="text-link btn-custom">Request a custom quote</a></p>
+
+            <div id="quote-parts" class="quote-parts"></div>
+
+            <div id="quote-summary" class="quote-summary" hidden>
+                <div class="summary-head">
+                    <h3>Your quote</h3>
+                    <span class="quote-id">Quote <span id="q-id"></span></span>
+                </div>
+                <dl class="summary-rows">
+                    <div><dt>Parts</dt><dd id="q-parts"></dd></div>
+                    <div><dt>Setup <small id="q-setup-note"></small></dt><dd id="q-setup"></dd></div>
+                    <div><dt>Shipping &amp; handling</dt><dd id="q-ship"></dd></div>
+                    <div class="summary-total"><dt>Total</dt><dd id="q-total"></dd></div>
+                </dl>
+                <p class="summary-date">Estimated ship date: <strong id="q-date"></strong></p>
+                <ul id="q-notes" class="summary-notes"></ul>
+                <p class="summary-fine">Nothing is charged now. After you accept, we check your files and email an invoice. Pay by direct deposit (ACH) or check.</p>
+                <div class="summary-actions">
+                    <button type="button" id="btn-accept" class="btn-primary">Accept quote &amp; place order</button>
+                    <button type="button" id="btn-email-quote" class="btn-outline">Email me this quote</button>
+                    <button type="button" id="btn-print" class="btn-link">Print / save as PDF</button>
+                </div>
             </div>
 
-            <form action="https://formspree.io/f/mkoazeqn" method="POST" enctype="multipart/form-data" class="contact-form">
+            <!-- Order form (after accepting) -->
+            <form id="order-form" class="contact-form" hidden>
+                <h3>Place your order</h3>
                 <div class="form-row">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" required placeholder="Jane Smith">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" required placeholder="jane@company.com">
-                    </div>
+                    <div class="form-group"><label for="o-name">Your name</label><input type="text" id="o-name" name="name" required autocomplete="name"></div>
+                    <div class="form-group"><label for="o-email">Email</label><input type="email" id="o-email" name="email" required autocomplete="email"></div>
                 </div>
-
-                <div class="form-group">
-                    <label for="deadline">Required Deadline</label>
-                    <input type="date" id="deadline" name="deadline" required>
+                <div class="form-row">
+                    <div class="form-group"><label for="o-company">Company (optional)</label><input type="text" id="o-company" name="company" autocomplete="organization"></div>
+                    <div class="form-group"><label for="o-phone">Phone (optional)</label><input type="tel" id="o-phone" name="phone" autocomplete="tel"></div>
                 </div>
-
-                <!-- Delivery & Billing Details -->
-                <div class="form-section-header">
-                    <h4>Delivery &amp; Billing Details</h4>
-                </div>
-
-                <div class="form-group">
-                    <label for="shipping_company">Company Name (Optional)</label>
-                    <input type="text" id="shipping_company" name="shipping_company" placeholder="e.g. Acme Brands">
-                </div>
-
-                <div class="form-group">
-                    <label for="shipping_street">Street Address</label>
-                    <input type="text" id="shipping_street" name="shipping_street" required placeholder="123 Main Street">
-                </div>
-
+                <div class="form-section-header"><h4>Ship to</h4></div>
+                <div class="form-group"><label for="o-street">Street address</label><input type="text" id="o-street" name="shipping_street" required autocomplete="address-line1"></div>
                 <div class="form-row-3">
-                    <div class="form-group">
-                        <label for="shipping_city">City</label>
-                        <input type="text" id="shipping_city" name="shipping_city" required placeholder="e.g. Harrison">
-                    </div>
-                    <div class="form-group">
-                        <label for="shipping_state">State</label>
-                        <input type="text" id="shipping_state" name="shipping_state" required placeholder="NY">
-                    </div>
-                    <div class="form-group">
-                        <label for="shipping_zip">ZIP Code</label>
-                        <input type="text" id="shipping_zip" name="shipping_zip" required placeholder="10528">
-                    </div>
+                    <div class="form-group"><label for="o-city">City</label><input type="text" id="o-city" name="shipping_city" required autocomplete="address-level2"></div>
+                    <div class="form-group"><label for="o-state">State</label><input type="text" id="o-state" name="shipping_state" required autocomplete="address-level1"></div>
+                    <div class="form-group"><label for="o-zip">ZIP</label><input type="text" id="o-zip" name="shipping_zip" required autocomplete="postal-code"></div>
                 </div>
-
                 <div class="checkbox-group">
-                    <input type="checkbox" id="same-address" name="same_address" checked>
-                    <label for="same-address">Billing address is the same as shipping</label>
+                    <input type="checkbox" id="same-address" name="billing_same_as_shipping" checked>
+                    <label for="same-address">Billing address is the same</label>
                 </div>
-
-                <div id="billing-container" style="display: none;">
-                    <div class="form-group">
-                        <label for="billing_company">Billing Company Name (Optional)</label>
-                        <input type="text" id="billing_company" name="billing_company" placeholder="e.g. Acme Brands">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="billing_street">Billing Street Address</label>
-                        <input type="text" id="billing_street" name="billing_street" placeholder="123 Main Street">
-                    </div>
-
+                <div id="billing-container" hidden>
+                    <div class="form-group"><label for="b-company">Billing company (optional)</label><input type="text" id="b-company" name="billing_company"></div>
+                    <div class="form-group"><label for="b-street">Billing street address</label><input type="text" id="b-street" name="billing_street"></div>
                     <div class="form-row-3">
-                        <div class="form-group">
-                            <label for="billing_city">Billing City</label>
-                            <input type="text" id="billing_city" name="billing_city" placeholder="e.g. Harrison">
-                        </div>
-                        <div class="form-group">
-                            <label for="billing_state">State</label>
-                            <input type="text" id="billing_state" name="billing_state" placeholder="NY">
-                        </div>
-                        <div class="form-group">
-                            <label for="billing_zip">ZIP Code</label>
-                            <input type="text" id="billing_zip" name="billing_zip" placeholder="10528">
-                        </div>
+                        <div class="form-group"><label for="b-city">City</label><input type="text" id="b-city" name="billing_city"></div>
+                        <div class="form-group"><label for="b-state">State</label><input type="text" id="b-state" name="billing_state"></div>
+                        <div class="form-group"><label for="b-zip">ZIP</label><input type="text" id="b-zip" name="billing_zip"></div>
                     </div>
                 </div>
-
-                <div class="form-section-header">
-                    <h4>Your Models</h4>
-                </div>
-
-                <div id="models-container">
-                    <div class="model-entry" id="model-entry-1">
-                        <div class="model-entry-header">
-                            <h4>Model 1</h4>
-                        </div>
-                        <div class="form-group">
-                            <label>Upload 3D Model / File (.STEP, .STL, .ZIP)</label>
-                            <input type="hidden" role="uploadcare-uploader" name="model_file_link[]" data-images-only="false" />
-                        </div>
-                        <div class="model-options-grid">
-                            <div class="form-group">
-                                <label for="quantity_1">Quantity</label>
-                                <input type="number" id="quantity_1" name="quantity_1" min="1" value="1" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="color_1">Preferred Color / Material</label>
-                                <input type="text" id="color_1" name="color_1" placeholder="e.g. White PETG, SLA resin" required>
-                            </div>
-                        </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="o-pay">How will you pay?</label>
+                        <select id="o-pay" name="payment_method"><option>Direct deposit (ACH)</option><option>Check</option><option>Venmo</option></select>
                     </div>
+                    <div class="form-group"><label for="o-po">PO number (optional)</label><input type="text" id="o-po" name="po_number"></div>
                 </div>
-
-                <button type="button" id="add-model-btn" class="btn-secondary">+ Add Another Model</button>
-
-                <div class="form-group">
-                    <label for="message">Project Details</label>
-                    <textarea id="message" name="message" rows="5" required placeholder="What are the parts for (form mockup, fill test, closure fit, photo samples)? Any finish, color or wall-thickness requirements?"></textarea>
-                </div>
-
-                <div class="submit-btn-wrapper">
-                    <button type="submit" class="btn-primary">Request My Quote</button>
-                </div>
+                <div class="form-group"><label for="o-deadline">Need it by (optional)</label><input type="date" id="o-deadline" name="deadline"></div>
+                <div class="form-group"><label for="o-notes">Anything we should know? (optional)</label><textarea id="o-notes" name="notes" rows="3" placeholder="Fill-level checks, threads that must fit, finish, etc."></textarea></div>
+                <div class="submit-btn-wrapper"><button type="submit" class="btn-primary">Place order</button><p class="form-status" aria-live="polite"></p></div>
             </form>
+
+            <!-- Email me this quote -->
+            <form id="email-quote-form" class="contact-form" hidden>
+                <h3>Email me this quote</h3>
+                <div class="form-row">
+                    <div class="form-group"><label for="e-name">Your name</label><input type="text" id="e-name" name="name" required autocomplete="name"></div>
+                    <div class="form-group"><label for="e-email">Email</label><input type="email" id="e-email" name="email" required autocomplete="email"></div>
+                </div>
+                <div class="form-group"><label for="e-company">Company (optional)</label><input type="text" id="e-company" name="company" autocomplete="organization"></div>
+                <div class="submit-btn-wrapper"><button type="submit" class="btn-primary">Send me the quote</button><p class="form-status" aria-live="polite"></p></div>
+            </form>
+
+            <!-- Custom quote (anything the instant quote can't handle) -->
+            <form id="custom-form" class="contact-form" hidden>
+                <h3>Request a custom quote</h3>
+                <p class="form-intro">For ZIPs, oversized parts, SLA resin or anything unusual. We reply within one business day.</p>
+                <div class="form-row">
+                    <div class="form-group"><label for="c-name">Your name</label><input type="text" id="c-name" name="name" required autocomplete="name"></div>
+                    <div class="form-group"><label for="c-email">Email</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
+                </div>
+                <div class="form-group"><label for="c-company">Company (optional)</label><input type="text" id="c-company" name="company" autocomplete="organization"></div>
+                <div class="form-group">
+                    <label>Files (any format)</label>
+                    <input type="hidden" role="uploadcare-uploader" name="model_file_link[]" data-images-only="false" data-multiple="true">
+                </div>
+                <div class="form-group"><label for="c-deadline">Need it by (optional)</label><input type="date" id="c-deadline" name="deadline"></div>
+                <div class="form-group"><label for="c-msg">What do you need?</label><textarea id="c-msg" name="notes" rows="4" required placeholder="Quantities, material or resin, finish, what the parts are for."></textarea></div>
+                <div class="submit-btn-wrapper"><button type="submit" class="btn-primary">Send request</button><p class="form-status" aria-live="polite"></p></div>
+            </form>
+
+            <div id="quote-done" class="quote-done" hidden></div>
+
+            <p class="general-inquiry-box">Just have a question? Email us at <a href="mailto:bluebolt3d@gmail.com" class="text-link">bluebolt3d@gmail.com</a>.</p>
         </div>
     </section>
 
@@ -342,68 +337,13 @@
         <p class="footer-small">&copy; 2026 Blue Bolt 3D. All rights reserved.</p>
     </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const addBtn = document.getElementById('add-model-btn');
-            const container = document.getElementById('models-container');
-            let modelCount = 1;
-
-            // Billing address toggle
-            const sameAddressCheckbox = document.getElementById('same-address');
-            const billingContainer = document.getElementById('billing-container');
-            const billingInputs = billingContainer.querySelectorAll('input[type="text"]');
-
-            sameAddressCheckbox.addEventListener('change', (e) => {
-                if (e.target.checked) {
-                    billingContainer.style.display = 'none';
-                    billingInputs.forEach(input => input.required = false);
-                } else {
-                    billingContainer.style.display = 'block';
-                    billingInputs.forEach(input => {
-                        if (input.name !== 'billing_company') {
-                            input.required = true;
-                        }
-                    });
-                }
-            });
-
-            // Add another model entry
-            addBtn.addEventListener('click', () => {
-                modelCount++;
-
-                const entryDiv = document.createElement('div');
-                entryDiv.className = 'model-entry';
-                entryDiv.id = `model-entry-${modelCount}`;
-
-                entryDiv.innerHTML = `
-                    <div class="model-entry-header">
-                        <h4>Model ${modelCount}</h4>
-                        <button type="button" class="btn-remove" onclick="this.closest('.model-entry').remove()">Remove</button>
-                    </div>
-                    <div class="form-group">
-                        <label>Upload 3D Model / File (.STEP, .STL, .ZIP)</label>
-                        <input type="hidden" role="uploadcare-uploader" name="model_file_link[]" data-images-only="false" />
-                    </div>
-                    <div class="model-options-grid">
-                        <div class="form-group">
-                            <label for="quantity_${modelCount}">Quantity</label>
-                            <input type="number" id="quantity_${modelCount}" name="quantity_${modelCount}" min="1" value="1" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="color_${modelCount}">Preferred Color / Material</label>
-                            <input type="text" id="color_${modelCount}" name="color_${modelCount}" placeholder="e.g. White PETG, SLA resin" required>
-                        </div>
-                    </div>
-                `;
-
-                container.appendChild(entryDiv);
-
-                // Activate the Uploadcare widget on the new entry
-                if (window.uploadcare) {
-                    uploadcare.initialize(entryDiv);
-                }
-            });
-        });
+    <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
     </script>
+    <script src="quote-engine.js"></script>
+    <script type="module" src="quote.js"></script>
 </body>
 </html>

@@ -605,3 +605,119 @@ h2 { font-size: 2.2rem; letter-spacing: -0.3px; }
 
 footer p { margin-bottom: 0.4rem; }
 .footer-small { font-size: 0.8rem; opacity: 0.7; }
+
+/* ---------- Instant quote ---------- */
+[hidden] { display: none !important; }
+
+.dropzone {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    border: 2px dashed rgba(0, 145, 218, 0.55);
+    border-radius: 10px;
+    background-color: rgba(0, 145, 218, 0.05);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.dropzone:hover, .dropzone:focus, .dropzone.drag {
+    background-color: rgba(0, 145, 218, 0.12);
+    border-color: var(--primary-electric);
+    outline: none;
+}
+.dropzone-icon { font-size: 2.4rem; color: var(--primary-electric); line-height: 1; margin-bottom: 0.6rem; }
+.dropzone-hint { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem; }
+.custom-link { color: var(--text-muted); font-size: 0.9rem; margin: 1rem auto 0; max-width: 760px; }
+
+.quote-parts { max-width: 760px; margin: 2rem auto 0; display: grid; gap: 1rem; text-align: left; }
+.part-card {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.25rem;
+    background-color: var(--bg-dark);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 1rem;
+}
+.part-preview { width: 180px; height: 180px; border-radius: 6px; background: radial-gradient(circle at 50% 40%, #1d2940, #0b0f19); cursor: grab; display: block; }
+.part-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.part-name { word-break: break-all; }
+.part-meta { color: var(--text-muted); font-size: 0.85rem; margin: 0.2rem 0 0.8rem; font-family: Consolas, 'Courier New', monospace; }
+.part-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.9rem; }
+.part-options label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--text-muted); gap: 0.25rem; }
+.part-options .span-2 { grid-column: span 2; }
+.part-options input, .part-options select,
+.contact-form select, .form-group input[type="tel"] {
+    width: 100%;
+    padding: 0.55rem 0.6rem;
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-main);
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+.contact-form select, .form-group input[type="tel"] { padding: 0.8rem; font-size: 1rem; }
+.part-options input:focus, .part-options select:focus { outline: none; border-color: var(--primary-electric); }
+.part-price { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid rgba(255, 255, 255, 0.06); color: var(--text-muted); font-size: 0.9rem; flex-wrap: wrap; }
+.part-price strong { color: var(--text-main); font-size: 1.15rem; }
+.warn { color: #fbbf24; }
+.free { color: #34d399; font-weight: 600; }
+
+.quote-summary {
+    max-width: 760px;
+    margin: 1.5rem auto 0;
+    text-align: left;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--primary-electric);
+    border-radius: 10px;
+    padding: 1.75rem 2rem;
+}
+.summary-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.quote-id { color: var(--text-muted); font-family: Consolas, 'Courier New', monospace; font-size: 0.85rem; }
+.summary-rows div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.summary-rows dt small { color: var(--text-muted); font-size: 0.8rem; margin-left: 0.4rem; }
+.summary-rows dd { font-variant-numeric: tabular-nums; }
+.summary-total { font-size: 1.35rem; font-weight: 700; border-bottom: none !important; padding-top: 0.8rem !important; }
+.summary-total dd { color: var(--primary-electric); }
+.summary-date { margin-top: 0.6rem; }
+.summary-notes { margin: 0.8rem 0 0 1.1rem; color: #fbbf24; font-size: 0.9rem; }
+.summary-fine { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.8rem; }
+.summary-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-top: 1.2rem; }
+.btn-outline { background: transparent; cursor: pointer; font-size: 1rem; }
+.btn-link { background: none; border: none; color: var(--primary-electric); cursor: pointer; font-size: 0.95rem; }
+.btn-link:hover { text-decoration: underline; }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+#order-form, #email-quote-form, #custom-form { margin-top: 1.5rem; }
+.contact-form h3 { margin-bottom: 1.2rem; }
+.form-intro { color: var(--text-muted); margin: -0.6rem 0 1.2rem; font-size: 0.95rem; }
+.form-status { margin-top: 0.8rem; color: var(--text-muted); font-size: 0.9rem; }
+.quote-done {
+    max-width: 650px;
+    margin: 1.5rem auto 0;
+    padding: 2rem;
+    border: 1px solid #34d399;
+    border-radius: 10px;
+    background-color: rgba(52, 211, 153, 0.06);
+}
+.quote-done h3 { color: #34d399; margin-bottom: 0.6rem; }
+#quote .general-inquiry-box { margin-top: 2.5rem; }
+
+@media (max-width: 640px) {
+    .part-card { grid-template-columns: 1fr; }
+    .part-preview { width: 100%; height: 220px; }
+    .quote-summary { padding: 1.25rem; }
+}
+
+/* Print: only the quote */
+@media print {
+    body { background: white; color: black; }
+    .navbar, .hero, section:not(#quote), footer, .dropzone, .custom-link,
+    .summary-actions, .contact-form, .general-inquiry-box, .btn-remove,
+    .part-options, #quote > .section-container > .section-subtitle { display: none !important; }
+    #quote { background: white; border: none; }
+    #quote h2::after { content: " — Blue Bolt 3D · bluebolt3d@gmail.com"; font-size: 1rem; font-weight: 400; }
+    .part-card, .quote-summary { background: white; border: 1px solid #999; break-inside: avoid; }
+    .part-preview { background: #eef3f8; }
+    .part-meta, .summary-fine, .quote-id, .summary-rows dt small, .part-price { color: #333; }
+    .part-price strong, .summary-total dd { color: black; }
+}
