@@ -7,6 +7,8 @@
  * Pricing = the "Mina" tab of the pricing sheet:
  *   material  = grams x qty x ($/kg / 1000) x (1 + scrap)
  *   print     = print hours x qty x $/hr
+ *   Bottle/jar-sized parts use John's standard price: $75 each, $55 each for
+ *   10+ (the calculated cost is still recorded for reference).
  *   setup     = $200 per model (1 hr x $200/hr), only for models ordered in
  *               production quantities (3+); one-off prototypes pay no setup
  *   + shipping & handling
@@ -27,14 +29,20 @@
     // Setup fee is charged per model only for production quantities.
     // Prototypes (this many or fewer of a model) never pay setup.
     setupWaivedMaxQty: 2,
-    shipping: [               // shipping & handling by total units
-      { maxUnits: 5, fee: 25 },
-      { maxUnits: Infinity, fee: 50 },
+    shipping: [               // ground shipping is included in piece price (matches invoices)
+      { maxUnits: Infinity, fee: 0 },
     ],
     // Anything over these gets an estimate plus "we'll confirm by email"
     autoQuoteMaxHours: 150,
     autoQuoteMaxUnits: 100,
     buildVolumeMm: [256, 256, 260],
+    // John's standard prices for bottle/jar-sized parts (longest side >= this):
+    // $75 each, or $55 each on bulk orders. Smaller parts use the calculated price.
+    bottleSizeMm: 100,
+    bottleUnitPrice: 75,
+    bottleBulkUnitPrice: 55,
+    bulkMinQty: 10,
+    minUnitPrice: 20,         // floor for small parts
     leadTimeBusinessDays: 5,  // typical ~1 week
     printHoursPerDay: 20,
   };
@@ -159,13 +167,19 @@
       const est = estimatePart(l.geometry, l, qty);
       const material = round2(est.grams * qty * (PRICING.filamentPerKg / 1000) * (1 + PRICING.scrapRate));
       const print = round2(est.hours * qty * PRICING.printRatePerHr);
-      const lineTotal = round2(material + print);
+      const calcUnit = (material + print) / qty;
+      const bottleSized = Math.max(...l.geometry.sizeMm) >= PRICING.bottleSizeMm;
+      const standardUnit = bottleSized
+        ? (qty >= PRICING.bulkMinQty ? PRICING.bottleBulkUnitPrice : PRICING.bottleUnitPrice)
+        : PRICING.minUnitPrice;
+      const unitPrice = bottleSized ? standardUnit : Math.max(calcUnit, standardUnit);
+      const lineTotal = round2(Math.max(unitPrice, bottleSized ? 0 : calcUnit) * qty);
       const fits = fitsBuildVolume(l.geometry.sizeMm);
       out.lines.push({
         name: l.name, qty, material: l.material, fill: l.fill,
         gramsEach: round2(est.grams), hoursEach: round2(est.hours),
         materialCost: material, printCost: print,
-        unitPrice: round2(lineTotal / qty), total: lineTotal, fits,
+        unitPrice: round2(lineTotal / qty), total: lineTotal, fits, bottleSized,
       });
       if (!fits) out.notes.push(`${l.name} is larger than our ${PRICING.buildVolumeMm.join(' × ')} mm print bed — we'll confirm options (split or outsourced) by email.`);
       totalUnits += qty; totalHours += est.hours * qty; subtotal += lineTotal;

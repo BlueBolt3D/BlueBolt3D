@@ -193,7 +193,7 @@ function refresh() {
   $('#q-setup-note').textContent = q.setupWaived
     ? 'Prototypes — no setup fee.'
     : `$${Q.PRICING.setupFeePerModel} per model ordered in quantities of ${Q.PRICING.setupWaivedMaxQty + 1}+.`;
-  $('#q-ship').textContent = money(q.shipping);
+  $('#q-ship').innerHTML = q.shipping ? money(q.shipping) : '<span class="free">Included</span>';
   $('#q-total').textContent = money(q.total);
   $('#q-date').textContent = new Date(q.estShipDate + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   $('#q-notes').innerHTML = q.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('');
@@ -213,7 +213,7 @@ function quoteText() {
     ...lines,
     `Parts: ${money(q.subtotal)}`,
     `Setup: ${q.setupWaived ? "none (prototypes)" : money(q.setup)}`,
-    `Shipping & handling: ${money(q.shipping)}`,
+    `Ground shipping: ${q.shipping ? money(q.shipping) : 'included'}`,
     `TOTAL: ${money(q.total)}`,
     `Estimated ship date: ${q.estShipDate}`,
     q.needsReview ? 'NEEDS REVIEW: ' + q.notes.join(' ') : '',
